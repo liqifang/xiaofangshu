@@ -23,7 +23,7 @@ public class SaTokenConfigure {
         return new SaReactorFilter()
                 // 拦截地址
                 .addInclude("/**")    /* 拦截全部path */
-                .addExclude("/note/channel/list", "/note/discover/note/list")
+                .addExclude("/note/channel/list", "/note/discover/note/list", "/count/notes/data")
                 // 鉴权方法：每次访问进入
                 .setAuth(obj -> {
                     // 登录校验

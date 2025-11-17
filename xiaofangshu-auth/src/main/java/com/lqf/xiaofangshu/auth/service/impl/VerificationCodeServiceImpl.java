@@ -42,7 +42,7 @@ public class VerificationCodeServiceImpl implements VerificationCodeService {
 
         // 判断redis中是否已经存在验证码
         Boolean isSend = redisTemplate.hasKey(key);
-        if (Boolean.TRUE.equals(isSend)) {
+        if (isSend) {
             // 存在则抛出异常
             throw new BizException(ResponseCodeEnum.VERIFICATION_CODE_SEND_FREQUENTLY);
         }

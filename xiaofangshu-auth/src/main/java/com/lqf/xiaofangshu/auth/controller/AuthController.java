@@ -3,6 +3,7 @@ package com.lqf.xiaofangshu.auth.controller;
 import com.lqf.framework.biz.operationlog.aspect.ApiOperationLog;
 import com.lqf.framework.common.response.Response;
 import com.lqf.xiaofangshu.auth.model.vo.user.UserLoginReqVO;
+import com.lqf.xiaofangshu.auth.model.vo.user.UserLoginRspVO;
 import com.lqf.xiaofangshu.auth.service.AuthService;
 import com.lqf.xiaofangshu.auth.model.vo.user.UpdatePasswordReqVO;
 import lombok.RequiredArgsConstructor;
@@ -33,7 +34,7 @@ public class AuthController {
 
     @PostMapping("/login")
     @ApiOperationLog(description = "用户登录/注册")
-    public Response<String> loginAndRegister(@Validated @RequestBody UserLoginReqVO userLoginReqVO) {
+    public Response<UserLoginRspVO> loginAndRegister(@Validated @RequestBody UserLoginReqVO userLoginReqVO) {
         return authService.loginAndRegister(userLoginReqVO);
     }
 

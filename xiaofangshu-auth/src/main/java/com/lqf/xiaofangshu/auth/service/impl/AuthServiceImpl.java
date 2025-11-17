@@ -11,6 +11,7 @@ import com.lqf.xiaofangshu.auth.enums.LoginTypeEnum;
 import com.lqf.xiaofangshu.auth.enums.ResponseCodeEnum;
 import com.lqf.xiaofangshu.auth.model.vo.user.UpdatePasswordReqVO;
 import com.lqf.xiaofangshu.auth.model.vo.user.UserLoginReqVO;
+import com.lqf.xiaofangshu.auth.model.vo.user.UserLoginRspVO;
 import com.lqf.xiaofangshu.auth.rpc.UserRpcService;
 import com.lqf.xiaofangshu.auth.service.AuthService;
 import com.lqf.xiaofangshu.user.dto.resp.FindUserByPhoneRspDTO;
@@ -53,7 +54,7 @@ public class AuthServiceImpl implements AuthService {
     }
 
     @Override
-    public Response<String> loginAndRegister(UserLoginReqVO userLoginReqVO) {
+    public Response<UserLoginRspVO> loginAndRegister(UserLoginReqVO userLoginReqVO) {
         // 获取用户信息
         Integer type = userLoginReqVO.getType();
         String phone = userLoginReqVO.getPhone();
@@ -90,8 +91,6 @@ public class AuthServiceImpl implements AuthService {
             }
 
             userId = userIdTmp;
-            // TODO： 测试
-            // LoginUserContextHolder.setUserId(userId);
 
         } else {
             // 密码登录
@@ -124,12 +123,18 @@ public class AuthServiceImpl implements AuthService {
 
         // 获取 Token 令牌
         SaTokenInfo tokenInfo = StpUtil.getTokenInfo();
+        Object loginId =  StpUtil.getLoginId();
 
+        UserLoginRspVO userLoginRspVO = UserLoginRspVO.builder()
+                .userId(loginId)
+                .tokenValue(tokenInfo.tokenValue)
+                .build();
         // 删除reids中的验证码
         redisTemplate.delete(RedisKeyConstants.buildVerificationCodeKey(phone));
 
         // 返回 Token 令牌
-        return Response.success(tokenInfo.tokenValue);
+        // return Response.success(tokenInfo.tokenValue);
+        return Response.success(userLoginRspVO);
     }
 
     @Override

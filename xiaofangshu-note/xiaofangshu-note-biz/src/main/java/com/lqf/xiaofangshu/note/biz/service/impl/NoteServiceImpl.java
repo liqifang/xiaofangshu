@@ -96,7 +96,7 @@ public class NoteServiceImpl implements NoteService {
             .initialCapacity(10000) // 设置初始容量为 10000 个条目
             .maximumSize(10000) // 设置缓存的最大容量为 10000 个条目
             .expireAfterWrite(1, TimeUnit.HOURS) // 设置缓存条目在写入后 1 小时过期
-            // .expireAfterWrite(Duration.ofHours(1))
+            // .expireAfterWrite(Duration.ofHours(1)) // 设置过期时间，与上一行作用相同
             .build();
 
     /**
@@ -120,7 +120,7 @@ public class NoteServiceImpl implements NoteService {
 
         String imgUris = null;
         // 笔记内容是否为空，默认值为 true，即空
-        Boolean isContentEmpty = true;
+        boolean isContentEmpty = true;
         String videoUri = null;
         switch (noteTypeEnum) {
             case IMAGE_TEXT: // 图文笔记
