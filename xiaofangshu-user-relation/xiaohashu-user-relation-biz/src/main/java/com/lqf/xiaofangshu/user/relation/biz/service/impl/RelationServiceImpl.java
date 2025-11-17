@@ -412,9 +412,8 @@ public class RelationServiceImpl implements RelationService {
                 // 异步将关注列表全量同步到 Redis 中；
                 threadPoolTaskExecutor.submit(() -> syncFollowingList2Redis(userId));
             }
-            // 返回分页结果；
-
         }
+        // 返回分页结果；
         return PageResponse.success(findFollowingUserRspVOS, pageNo, total);
     }
 

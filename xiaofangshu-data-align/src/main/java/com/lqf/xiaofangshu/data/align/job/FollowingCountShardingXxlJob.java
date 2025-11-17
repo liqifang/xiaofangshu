@@ -79,11 +79,11 @@ public class FollowingCountShardingXxlJob {
                 if (count > 0) {
                     String redisKey = RedisKeyConstants.buildCountUserKey(userId);
                     // 判断 Hash 是否存在
-                    boolean hashKey = Boolean.TRUE.equals(redisTemplate.hasKey(redisKey));
+                    boolean hashKey = redisTemplate.hasKey(redisKey);
                     // 若存在
                     if (hashKey) {
                         // 更新 Hash 中的 Field 关注总数
-                        redisTemplate.opsForHash().put(redisKey, RedisKeyConstants.FIELD_FOLLOWING_TOTAL, followingTotal);
+                        redisTemplate.opsForHash().increment(redisKey, RedisKeyConstants.FIELD_FOLLOWING_TOTAL, followingTotal);
                     }
                 }
             });
